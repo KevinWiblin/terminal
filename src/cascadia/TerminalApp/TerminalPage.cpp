@@ -1895,6 +1895,24 @@ namespace winrt::TerminalApp::implementation
         e.Handled(true);
     }
 
+    void TerminalPage::_TabRowPreviewKeyDownHandler(const Windows::Foundation::IInspectable& /*sender*/, const Windows::UI::Xaml::Input::KeyRoutedEventArgs& e)
+    {
+        _tabRowPressedKey = e.OriginalKey();
+    }
+
+    // Only handle key-ups for keys that were also pressed while focus was in
+    // the tab row. Otherwise, a key binding that was already handled on
+    // key-down (e.g. in the settings UI) would run a second time once focus
+    // moves to the tab row.
+    void TerminalPage::_TabRowKeyUpHandler(const Windows::Foundation::IInspectable& sender, const Windows::UI::Xaml::Input::KeyRoutedEventArgs& e)
+    {
+        if (_tabRowPressedKey == e.OriginalKey())
+        {
+            _tabRowPressedKey.reset();
+            _KeyDownHandler(sender, e);
+        }
+    }
+
     bool TerminalPage::OnDirectKeyEvent(const uint32_t vkey, const uint8_t scanCode, const bool /*extended*/, const bool down)
     {
         const auto modifiers = _GetPressedModifierKeys();

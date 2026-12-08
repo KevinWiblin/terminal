@@ -23,7 +23,8 @@
 
         <local:TabRowControl x:Name="TabRow"
                              Grid.Row="0"
-                             KeyUp="_KeyDownHandler" />
+                             KeyUp="_TabRowKeyUpHandler"
+                             PreviewKeyDown="_TabRowPreviewKeyDownHandler" />
 
         <StackPanel Grid.Row="1"
                     Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
